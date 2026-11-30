@@ -49,8 +49,13 @@ def main() -> int:
     write_entry("/output/entry.txt")
 
     # Local mirror next to this script, for easy verification.
+    # Best-effort only: in the grader sandbox the program directory
+    # (/bot) is read-only, so a mirror write there must not fail the run.
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    write_entry(os.path.join(script_dir, "output", "entry.txt"))
+    try:
+        write_entry(os.path.join(script_dir, "output", "entry.txt"))
+    except OSError:
+        pass
 
     print(f"Wrote {len(ENTRY)} characters to /output/entry.txt")
     return 0
